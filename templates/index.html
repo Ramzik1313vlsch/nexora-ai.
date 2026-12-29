@@ -32,7 +32,7 @@ input{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255
 <body>
 <header>
 <div class="logo">✦ NEXORA AI</div>
-<button class="btn-pro" onclick="alert('Окно подписки NEXORA PRO (без рекламы)')">⚡ NEXORA PRO</button>
+<a class="btn-pro" href="https://volosindavid.gumroad.com/l/kndic" target="_blank" style="text-decoration:none">⚡ NEXORA PRO</a>
 </header>
 <div class="layout">
 <div class="ad">
@@ -56,3 +56,32 @@ atOptions = {
 <div class="card" onclick="quick('Придумай 5 вирусных идей для видео')">🚀 <b>Идеи видео</b><br><small style="color:#94a3b8">Для TikTok, Reels и Shorts</small></div>
 <div class="card" onclick="quick('Напиши короткий продающий текст')">✍️ <b>Копирайтинг</b><br><small style="color:#94a3b8">Посты, реклама и заголовки</small></div>
 <div class="card" onclick="quick('Помоги составить план заработка в интернете')">💰 <b>Бизнес и доход</b><br><small style="color:#94a3b8">Пошаговые стратегии</small></div>
+<div class="card" onclick="quick('Напиши простой сайт на HTML')">💻 <b>Помощь с кодом</b><br><small style="color:#94a3b8">Python, HTML и скрипты</small></div>
+    </div>
+  </div>
+</div>
+<div class="input-box">
+  <input id="inp" placeholder="Напиши запрос для NEXORA AI..." onkeydown="if(event.key==='Enter')send()">
+  <button class="send" onclick="send()">Отправить</button>
+</div>
+</div>
+  <div class="ad">Реклама #2</div>
+</div>
+<script>
+function quick(t){document.getElementById('inp').value=t;send();}
+async function send(){
+  const inp=document.getElementById('inp'),text=inp.value.trim();
+  if(!text)return;
+  const w=document.getElementById('welcome');if(w)w.remove();
+  add(text,'user');inp.value='';
+  const loader=add('Думаю...','bot');
+  try{
+    const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+    const d=await r.json();
+    loader.textContent=d.reply||d.error||'Ошибка ответа';
+  }catch(e){loader.textContent='Ошибка соединения с сервером';}
+}
+function add(t,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;const m=document.getElementById('messages');m.appendChild(d);m.scrollTop=m.scrollHeight;return d;}
+</script>
+</body>
+</html>
