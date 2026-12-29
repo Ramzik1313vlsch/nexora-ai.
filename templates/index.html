@@ -77,7 +77,7 @@ async function send(){
   add(text,'user');inp.value='';
   const loader=add('Думаю...','bot');
   try{
-    const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+    const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
     const d=await r.json();
     loader.textContent=d.reply||d.error||'Ошибка ответа';
   }catch(e){loader.textContent='Ошибка соединения с сервером';}
