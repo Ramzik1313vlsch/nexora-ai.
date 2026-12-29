@@ -34,37 +34,4 @@ input{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,
 <button class="btn-pro" onclick="alert('Окно подписки NEXORA PRO (без рекламы)')">⚡ NEXORA PRO</button>
 </header>
 <div class="layout">
-<div class="ad">Реклама #1<br>(доход за клики)</div>
-<div class="box">
-<div id="chat">
-<div class="welcome" id="welcome">
-<h2>Чем поможет NEXORA AI?</h2>
-<div class="cards">
-<div class="card" onclick="q('Придумай 5 идей для TikTok')"><b>🚀 Идеи видео</b><span>Сценарии для TikTok и Reels</span></div>
-<div class="card" onclick="q('Составь план заработка онлайн')"><b>💰 Бизнес</b><span>Идеи и стратегии дохода</span></div>
-<div class="card" onclick="q('Объясни сложную тему просто')"><b>🧠 Учёба</b><span>Помощь с любыми задачами</span></div>
-<div class="card" onclick="q('Напиши красивый пост')"><b>✍️ Тексты</b><span>Посты, письма и описания</span></div>
-</div>
-</div>
-</div>
-<div class="bar">
-<input id="input" placeholder="Спроси NEXORA о чём угодно..." onkeypress="if(event.key==='Enter')send()">
-<button class="send" id="btn" onclick="send()">Отправить</button>
-</div>
-</div>
-<div class="ad">Реклама #2<br>(доход за клики)</div>
-</div>
-<script>
-function q(t){document.getElementById("input").value=t;send()}
-async function send(){
-const i=document.getElementById("input"),b=document.getElementById("btn"),c=document.getElementById("chat"),w=document.getElementById("welcome"),t=i.value.trim();
-if(!t)return;if(w)w.remove();
-c.innerHTML+=`<div class="msg user">${t}</div>`;i.value="";b.disabled=true;
-const id="l-"+Date.now();c.innerHTML+=`<div class="msg ai" id="${id}"><i>✦ NEXORA думает...</i></div>`;c.scrollTop=c.scrollHeight;
-const r=await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:t})});
-const d=await r.json();document.getElementById(id).innerText=d.reply;
-b.disabled=false;c.scrollTop=c.scrollHeight;
-}
-</script>
-</body>
-</html>
+<div class="ad"><script>atOptions={"key":"7ce0acf1b390adc5626af5475f5fb20d","format":"iframe","height":600,"width":160,"params":{}};</script><script data-cfasync="false" src="https://bicea.org/22/7ce0acf1b390adc5626af5475f5fb20d"></script></body></html>
