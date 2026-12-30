@@ -92,6 +92,9 @@ async function send(){
   }catch(e){loader.textContent='Ошибка соединения с сервером';}
 }
 function add(t,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;const m=document.getElementById('messages');m.appendChild(d);m.scrollTop=m.scrollHeight;return d;}
+function fixH(){document.documentElement.style.background='#090d16';document.body.style.height=(window.visualViewport?window.visualViewport.height:window.innerHeight)+'px';window.scrollTo(0,0);}
+if(window.visualViewport){window.visualViewport.addEventListener('resize',fixH);window.visualViewport.addEventListener('scroll',fixH);}
+window.addEventListener('resize',fixH);fixH();
 </script>
 </body>
 </html>
